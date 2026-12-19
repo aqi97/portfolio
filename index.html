@@ -1,147 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sheikh Abu Mohamed — Software Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Sheikh Abu Mohamed | Senior Software Engineer - iOS & macOS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0070f3',
+                            purple: '#7928ca',
+                            cyan: '#50e3c2',
+                            dark: '#0a0a0c',
+                            card: '#121318',
+                            border: '#22242d'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons & Inter Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Alpine JS for interative animations -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.08); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0070f3 0%, #7928ca 50%, #50e3c2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+            background: #121318;
+            border-radius: 1rem;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, #0070f3, #7928ca, #50e3c2);
+            border-radius: 1.05rem;
+            z-index: -1;
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22242d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0070f3;
+        }
+    </style>
 </head>
-<body>
-    <div class="container">
-        <!-- Header / Intro -->
-        <header class="hero">
-            <h1>Sheikh Abu Mohamed</h1>
-            <p class="subtitle">Software Engineer | iOS & macOS Application Development</p>
-            <p class="location">Bengaluru, India (Open to Relocation)</p>
-            <div class="contact-links">
-                <a href="mailto:aqibsam91@gmail.com" target="_blank">Email</a>
-                <a href="https://linkedin.com/in/sheikh-abu-mohamed-44373b227" target="_blank">LinkedIn</a>
-                <a href="https://github.com/aqi97" target="_blank">GitHub</a>
-                <a href="tel:+919622019165">+91 9622019165</a>
-            </div>
-        </header>
+<body class="bg-[#0a0a0c] text-gray-100 font-sans antialiased selection:bg-brand-blue selection:text-white min-h-screen overflow-x-hidden">
 
-        <!-- About / Summary -->
-        <section class="section">
-            <h2>About</h2>
-            <p class="about-text">
-                Software Engineer with 4+ years of experience building native iOS and macOS applications in Swift, Objective-C, Objective-C++ and C++. At Citrix, built device-posture and Zero Trust compliance components for the Citrix EPA endpoint application, spanning privileged background services, XPC, sockets and REST integration. At SmartQ, shipped customer-facing iOS features in UIKit for 50,000+ monthly users. Familiar with SwiftUI and Combine; also build cross-platform apps with Flutter and Dart.
-            </p>
-        </section>
+    <!-- Ambient Glowing Background Spheres -->
+    <div class="fixed top-0 left-0 w-96 h-96 bg-brand-blue/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
+    <div class="fixed bottom-0 right-0 w-[500px] h-[500px] bg-brand-purple/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" style="animation-delay: 2s;"></div>
 
-        <!-- Experience -->
-        <section class="section">
-            <h2>Experience</h2>
+    <!-- Main Split-Screen Container -->
+    <div class="max-w-7xl mx-auto min-h-screen grid grid-cols-1 lg:grid-cols-12 gap-0 relative">
 
-            <div class="job-item">
-                <div class="job-header">
-                    <h3>Senior Application Engineer</h3>
-                    <span class="job-date">Jul 2025 – Dec 2026</span>
-                </div>
-                <p class="company">Citrix • Bengaluru, India</p>
-                <ul>
-                    <li>Designed and developed Device Posture Services and native macOS client components for the Citrix Zero Trust security framework, enabling real-time device compliance monitoring and risk assessment for 100K+ devices daily.</li>
-                    <li>Engineered the macOS implementation of Citrix Endpoint Analysis (EPA) in Swift, Objective-C and Objective-C++; built 15+ compliance-check plug-ins (OS, antivirus, firewall, disk encryption) and contributed to the companion iOS codebase.</li>
-                    <li>Implemented Launch Agents/Daemons for reliable background scans across sessions, reboots and sleep/wake; built XPC channels to isolate root-level operations from the user-facing app and socket-based service communication; automated posture collection, cutting scan time by ∼25%.</li>
-                    <li>Integrated REST APIs with Citrix cloud services for policy retrieval and scan-result reporting; rolled out features behind feature flags for staged releases and instant rollback.</li>
-                    <li>Resolved 40+ customer-reported defects through Splunk log analysis (fix turnaround down ∼30%); raised unit-test coverage of core modules to 90%; shipped via Jenkins, JFrog, Git and Jira.</li>
-                </ul>
-            </div>
-
-            <div class="job-item">
-                <div class="job-header">
-                    <h3>iOS Application Developer</h3>
-                    <span class="job-date">Oct 2022 – Jul 2025</span>
-                </div>
-                <p class="company">SmartQ • Bengaluru, India</p>
-                <ul>
-                    <li>Developed and maintained SmartQ’s native iOS food-ordering app in Swift and UIKit, serving 50,000+ monthly users across 20+ App Store releases.</li>
-                    <li>Built location-based features in the iOS app, including location access and handling for ordering flows.</li>
-                    <li>Implemented the unified numbering feature across the iOS app, simplifying the ordering experience.</li>
-                    <li>Integrated REST APIs with JSON parsing for core ordering flows, reducing API-related errors by ∼35%.</li>
-                    <li>Raised the crash-free session rate to 99.5% by diagnosing and fixing crashes; delivered in two-week Agile sprints with backend, design and QA teams.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="section">
-            <h2>Selected Projects</h2>
-
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>Citrix Endpoint Analysis (EPA)</h3>
-                    <p class="project-desc">Endpoint posture assessment and compliance application for macOS & iOS with background services, XPC and automation.</p>
-                    <div class="tech-tags">
-                        <span>Swift</span>
-                        <span>Objective-C++</span>
-                        <span>XPC</span>
-                        <span>macOS</span>
+        <!-- LEFT SIDE: Sticky Profile / Hero Card (Inspired by Aaki Ohri Split Screen) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-0 lg:h-screen p-6 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-brand-border bg-[#0a0a0c]/90 backdrop-blur-md z-20">
+            <div>
+                <!-- Profile Image & Badge -->
+                <div class="relative w-32 h-32 lg:w-40 lg:h-40 mb-8 group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-blue via-brand-purple to-brand-cyan rounded-full blur opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                    <div class="relative w-full h-full rounded-full bg-brand-card overflow-hidden border-2 border-brand-border flex items-center justify-center text-4xl font-extrabold text-brand-blue">
+                        SAM
                     </div>
                 </div>
 
-                <div class="project-card">
-                    <h3>SmartQ iOS App</h3>
-                    <p class="project-desc">Food-technology ordering app serving 50k+ monthly users; core feature delivery in native iOS.</p>
-                    <div class="tech-tags">
-                        <span>Swift</span>
-                        <span>UIKit</span>
-                        <span>REST APIs</span>
+                <!-- Name & Title -->
+                <h1 class="text-3xl lg:text-5xl font-black tracking-tight mb-2">
+                    Sheikh Abu Mohamed
+                </h1>
+
+                <div class="text-lg lg:text-xl font-medium text-brand-cyan mb-4 flex items-center gap-2" x-data="{
+                    titles: ['Senior Software Engineer', 'macOS & iOS Architect', 'Systems & Security Developer'],
+                    active: 0,
+                    init() { setInterval(() => { this.active = (this.active + 1) % this.titles.length }, 3000) }
+                }">
+                    <span class="inline-block w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                    <span x-text="titles[active]" class="transition-all duration-500"></span>
+                </div>
+
+                <p class="text-gray-400 text-sm lg:text-base leading-relaxed mb-6">
+                    Building high-performance native macOS & iOS security applications, privileged background services, XPC architectures, and cross-platform mobile solutions.
+                </p>
+
+                <!-- Location -->
+                <div class="flex items-center gap-2 text-xs text-gray-500 mb-8">
+                    <i class="fa-solid fa-location-dot text-brand-blue"></i>
+                    <span>Bengaluru, India • Open to Relocation</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons & Social Links -->
+            <div class="space-y-6">
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-6 py-3 rounded-full bg-gradient-to-r from-brand-blue to-brand-purple text-white font-semibold text-sm hover:shadow-lg hover:shadow-brand-blue/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Contact Me
+                    </a>
+                    <a href="resume.pdf" download="Sheikh_Abu_Mohamed_Resume.pdf" class="px-6 py-3 rounded-full bg-brand-card border border-brand-border text-gray-200 font-semibold text-sm hover:bg-brand-border transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down"></i> Resume
+                    </a>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-5 text-xl text-gray-400 pt-4 border-t border-brand-border/50">
+                    <a href="https://linkedin.com/in/sheikh-abu-mohamed-44373b227" target="_blank" class="hover:text-brand-blue transition transform hover:scale-110"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/aqi97" target="_blank" class="hover:text-white transition transform hover:scale-110"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:aqibsam91@gmail.com" class="hover:text-brand-purple transition transform hover:scale-110"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="tel:+919622019165" class="hover:text-brand-cyan transition transform hover:scale-110"><i class="fa-solid fa-phone"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT SIDE: Scrollable Detailed Content -->
+        <main class="lg:col-span-7 p-6 lg:p-12 space-y-20">
+
+            <!-- ABOUT SECTION -->
+            <section id="about" class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="h-px w-10 bg-brand-blue"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-blue">About Me</h2>
+                </div>
+                <h3 class="text-2xl lg:text-3xl font-bold">Engineered for Performance & Security</h3>
+                <p class="text-gray-400 leading-relaxed text-base">
+                    I am a Software Engineer with 4+ years of hands-on experience building native Apple platform applications in Swift, Objective-C, Objective-C++, and C++.
+                </p>
+                <p class="text-gray-400 leading-relaxed text-base">
+                    At <strong class="text-white">Citrix</strong>, I engineered core device-posture and Zero Trust compliance framework features serving over 100,000+ daily devices. My work spanned privileged Launch Agents/Daemons, IPC via XPC channels, socket communication, and compliance plugins. Previously at <strong class="text-white">SmartQ</strong>, I shipped iOS ordering experiences reaching 50,000+ monthly active users with a 99.5% crash-free session rate.
+                </p>
+            </section>
+
+            <!-- SKILLS SECTION (With Progress Bars) -->
+            <section id="skills" class="space-y-8" x-data="{ loaded: true }">
+                <div class="flex items-center gap-3">
+                    <span class="h-px w-10 bg-brand-purple"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-purple">Technical Expertise</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-brand-card p-5 rounded-xl border border-brand-border space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>Swift & iOS SDK</span>
+                            <span class="text-brand-blue">95%</span>
+                        </div>
+                        <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-brand-blue to-brand-cyan" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-card p-5 rounded-xl border border-brand-border space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>Objective-C / C++ / XPC</span>
+                            <span class="text-brand-purple">90%</span>
+                        </div>
+                        <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-brand-purple to-brand-blue" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-card p-5 rounded-xl border border-brand-border space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>macOS Launch Daemons & Systems</span>
+                            <span class="text-brand-cyan">92%</span>
+                        </div>
+                        <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-brand-cyan to-brand-blue" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-card p-5 rounded-xl border border-brand-border space-y-2">
+                        <div class="flex justify-between text-sm font-semibold">
+                            <span>Flutter & Cross-Platform</span>
+                            <span class="text-brand-blue">85%</span>
+                        </div>
+                        <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-brand-blue to-brand-purple" style="width: 85%"></div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card">
-                    <h3>ATS Trading App</h3>
-                    <p class="project-desc">Cross-platform financial trading app built for Android and iOS platforms.</p>
-                    <div class="tech-tags">
-                        <span>Flutter</span>
-                        <span>Dart</span>
+                <!-- Skill Tags Grid -->
+                <div class="pt-4 flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">UIKit</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">SwiftUI</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">Combine</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">AppKit</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">REST APIs & Sockets</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">Splunk</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">Jenkins CI/CD</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-brand-card border border-brand-border text-xs text-gray-300 font-medium">Git & Jira</span>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE SECTION (Timeline Layout) -->
+            <section id="experience" class="space-y-8">
+                <div class="flex items-center gap-3">
+                    <span class="h-px w-10 bg-brand-cyan"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Work Experience</h2>
+                </div>
+
+                <div class="relative border-l-2 border-brand-border pl-6 space-y-12">
+                    <!-- Citrix -->
+                    <div class="relative group">
+                        <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-blue border-4 border-[#0a0a0c]"></div>
+                        <div class="gradient-border p-6 space-y-3">
+                            <div class="flex flex-wrap justify-between items-start">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Senior Application Engineer</h3>
+                                    <p class="text-sm font-medium text-brand-blue">Citrix • Bengaluru, India</p>
+                                </div>
+                                <span class="text-xs px-3 py-1 rounded-full bg-brand-border/60 text-gray-400 font-mono">Jul 2025 – Dec 2026</span>
+                            </div>
+                            <ul class="text-sm text-gray-400 space-y-2 list-disc list-inside">
+                                <li>Architected Device Posture Services & native macOS EPA client components supporting 100K+ daily Zero Trust device monitoring checks.</li>
+                                <li>Built 15+ compliance plugins (Antivirus, Firewall, Disk Encryption) using Objective-C++ & Swift.</li>
+                                <li>Isolated root-level operations via XPC channels and system Launch Daemons; reduced posture scan latency by ~25%.</li>
+                                <li>Maintained 90% unit test coverage and resolved 40+ customer defects via Splunk log analysis.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SmartQ -->
+                    <div class="relative group">
+                        <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-purple border-4 border-[#0a0a0c]"></div>
+                        <div class="gradient-border p-6 space-y-3">
+                            <div class="flex flex-wrap justify-between items-start">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">iOS Application Developer</h3>
+                                    <p class="text-sm font-medium text-brand-purple">SmartQ • Bengaluru, India</p>
+                                </div>
+                                <span class="text-xs px-3 py-1 rounded-full bg-brand-border/60 text-gray-400 font-mono">Oct 2022 – Jul 2025</span>
+                            </div>
+                            <ul class="text-sm text-gray-400 space-y-2 list-disc list-inside">
+                                <li>Maintained flagship iOS app serving 50,000+ monthly active users across 20+ App Store releases.</li>
+                                <li>Integrated location-aware features and unified order-numbering system.</li>
+                                <li>Reduced API communication errors by ~35% and pushed crash-free rate to 99.5%.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Skills -->
-        <section class="section">
-            <h2>Technical Skills</h2>
-            <div class="skills-container">
-                <div class="skill-category">
-                    <strong>Languages:</strong> Swift, Objective-C, Objective-C++, C++, Dart, Python, HTML, CSS
+            <!-- PROJECTS SECTION -->
+            <section id="projects" class="space-y-8">
+                <div class="flex items-center gap-3">
+                    <span class="h-px w-10 bg-brand-blue"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-blue">Featured Projects</h2>
                 </div>
-                <div class="skill-category">
-                    <strong>Mobile & Apple:</strong> iOS, macOS, UIKit, SwiftUI, Combine, AppKit, Cocoa, iOS SDK, Flutter
-                </div>
-                <div class="skill-category">
-                    <strong>macOS Systems:</strong> Launch Agents, Launch Daemons, XPC, Accessibility API, background processes
-                </div>
-                <div class="skill-category">
-                    <strong>Engineering:</strong> REST APIs, JSON, socket programming, feature flags, unit testing, debugging, automation
-                </div>
-                <div class="skill-category">
-                    <strong>Tools:</strong> Xcode, Git, Jenkins, JFrog, Splunk, Jira, Claude Code
-                </div>
-            </div>
-        </section>
 
-        <!-- Education -->
-        <section class="section">
-            <h2>Education</h2>
-            <div class="edu-item">
-                <div class="job-header">
-                    <h3>B.Tech in Computer Science</h3>
-                    <span class="job-date">2017 – 2021</span>
-                </div>
-                <p class="company">Punjab Technical University, Punjab</p>
-            </div>
-        </section>
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Project 1 -->
+                    <div class="bg-brand-card p-6 rounded-xl border border-brand-border hover:border-brand-blue transition group">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-brand-blue transition">Citrix Endpoint Analysis (EPA)</h3>
+                            <i class="fa-solid fa-shield-halved text-brand-blue text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4">Enterprise posture assessment solution engineered for macOS & iOS with privileged Launch Daemons and XPC architecture.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">Swift</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">Objective-C++</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">XPC</span>
+                        </div>
+                    </div>
 
-        <!-- Footer -->
-        <footer>
-            <p>&copy; 2026 Sheikh Abu Mohamed. Built with minimalist style.</p>
-        </footer>
+                    <!-- Project 2 -->
+                    <div class="bg-brand-card p-6 rounded-xl border border-brand-border hover:border-brand-purple transition group">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-brand-purple transition">SmartQ iOS Platform</h3>
+                            <i class="fa-solid fa-mobile-screen text-brand-purple text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4">High-volume food technology mobile platform handling digital ordering and location access for 50,000+ active users.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">Swift</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">UIKit</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">CoreLocation</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="bg-brand-card p-6 rounded-xl border border-brand-border hover:border-brand-cyan transition group">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold group-hover:text-brand-cyan transition">ATS Trading App</h3>
+                            <i class="fa-solid fa-chart-line text-brand-cyan text-xl"></i>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4">Cross-platform financial trading client designed for real-time market tracking across iOS and Android devices.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">Flutter</span>
+                            <span class="text-xs px-2.5 py-1 rounded bg-brand-dark text-gray-300 font-mono">Dart</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDUCATION SECTION -->
+            <section id="education" class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="h-px w-10 bg-brand-purple"></span>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-purple">Education</h2>
+                </div>
+
+                <div class="bg-brand-card p-6 rounded-xl border border-brand-border flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">B.Tech in Computer Science</h3>
+                        <p class="text-sm text-gray-400">Punjab Technical University, Punjab</p>
+                    </div>
+                    <span class="text-xs font-mono px-3 py-1 rounded-full bg-brand-border/60 text-gray-400">2017 – 2021</span>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION / FOOTER -->
+            <section id="contact" class="pt-10 border-t border-brand-border text-center space-y-6">
+                <h2 class="text-2xl font-bold">Let's Build Something Great Together</h2>
+                <p class="text-gray-400 max-w-md mx-auto text-sm">Whether you have a question or want to discuss security engineering & mobile platform roles, feel free to reach out!</p>
+
+                <div class="flex justify-center gap-4">
+                    <a href="mailto:aqibsam91@gmail.com" class="px-8 py-3 rounded-full bg-white text-black font-bold text-sm hover:bg-gray-200 transition">Say Hello</a>
+                </div>
+
+                <p class="text-xs text-gray-600 pt-8">&copy; 2026 Sheikh Abu Mohamed. Designed with minimalist & award-winning visual principles.</p>
+            </section>
+
+        </main>
     </div>
+
 </body>
 </html>
